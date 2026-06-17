@@ -87,8 +87,16 @@ export default function AdminDashboard() {
     setDirector3(config.programDirectors[2] || { name: "", role: "", bio: "", imageUrl: "" });
     setGalleryInput(config.galleryUrls.join(', '));
     setSocialLinks(config.socialLinks || { instagramUrl: "", facebookUrl: "", youtubeUrl: "" });
-    setSocialFeeds(config.socialFeeds || []);
-  };
+    setSocialFeeds(
+   (config.socialFeeds || []).filter(
+     (f: any) =>
+       f.type === "video" ||
+       f.type === "post" ||
+       f.type === "instagram" ||
+       f.type === "facebook"
+   ) as any
+ );
+   };
 
   const handleUpdateStatus = (regId: string, status: 'approved' | 'rejected') => {
     const allRegs = Database.getRegistrations();
